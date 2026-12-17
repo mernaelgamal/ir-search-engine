@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+.ipynb_checkpoints/
+
+# The BEIR SciFact archive. 2.8 MB, public, and src/data_loader.py downloads it,
+# so it does not belong in the repository.
+data/scifact.zip
+data/scifact/
+
+# Regenerable artefacts
+results/cache/
+results/runs/
+*.npy
+*.log

@@ -1,0 +1,37 @@
+# Pinned environment for IR_Robustness_Research.
+#
+# Target: Python 3.12 (the results in the paper were produced on Windows 11
+# with Python 3.12.8). Every line below ships a wheel for CPython 3.12, so
+# nothing here needs a compiler.
+#
+#   pip install -r requirements.txt
+#
+# No GPU is needed. PyPI's torch wheel also pulls about 2.5 GB of CUDA
+# libraries that a CPU-only laptop never uses. To avoid them, install torch
+# from the CPU index first, then the rest of the file:
+#
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements.txt
+#
+# If pip ever reports a conflict, the line it names is the one to relax; the
+# rest can stay pinned.
+
+# --- retrieval -------------------------------------------------------------
+beir==2.2.0                    # SciFact download and GenericDataLoader (src/data_loader.py)
+rank-bm25==0.2.2               # BM25Okapi (src/retrievers.py)
+sentence-transformers==6.3.0   # all-MiniLM-L6-v2 (src/retrievers.py)
+
+# --- dense model stack, pinned so the embeddings do not drift --------------
+torch==2.14.1
+transformers==5.20.2
+
+# --- evaluation and statistics --------------------------------------------
+ir-measures==0.4.3             # nDCG@10, MAP, MRR@10, Recall@100 (src/evaluation.py)
+pytrec-eval-terrier==0.5.11    # metric backend used by ir_measures and beir
+scipy==1.15.3                  # paired two-sided t-tests (src/evaluation.py)
+
+# --- data handling and figures --------------------------------------------
+pandas==2.3.3                  # src/run_experiments.py, src/plot_results.py
+numpy==2.2.6                   # src/retrievers.py, src/run_experiments.py
+matplotlib==3.10.9             # src/plot_results.py, src/ablation_error_analysis.py
+datasets==5.2.0                # required by beir

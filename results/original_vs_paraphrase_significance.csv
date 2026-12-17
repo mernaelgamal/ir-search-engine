@@ -1,0 +1,4 @@
+comparison,n_queries,t,p_value,mean_delta_a_minus_b,condition
+BM25-default-original vs BM25-default-paraphrase,49,-0.004706529597093401,0.9962642532102136,-9.99930005184991e-05,original_vs_paraphrase
+BM25-tuned-original vs BM25-tuned-paraphrase,49,1.2155765325785257,0.23009123856227753,0.030520194872718696,original_vs_paraphrase
+Dense-original vs Dense-paraphrase,49,-0.06502130038625552,0.9484270906012662,-0.001335239734103393,original_vs_paraphrase
